@@ -39,6 +39,8 @@ PubHush changes one of Microsoft's program files. That's a reasonable thing to b
 
 Once the reminder is gone, it's easy to forget why it was there. Save PDF or Word copies of any Publisher files you care about while Publisher still opens them.
 
+If you have a lot of them, [PressForge](https://github.com/windowsxpchan/PressForge) can turn a whole folder of `.pub` files into PDFs in one go, without changing the originals. It's a free, open-source page layout app by the same author as PubHush. Check the results against the originals, because [not everything converts perfectly](https://github.com/windowsxpchan/PressForge/blob/main/docs/COMPATIBILITY.md).
+
 ### Unsupported software gets riskier over time
 
 Publisher no longer gets security fixes, so any flaw found from now on stays open. Be careful with `.pub` files from people you don't know, whether or not you use PubHush.
@@ -140,6 +142,9 @@ Publisher is normally in Program Files, which Windows protects. PubHush only ask
 
 **Why not use a registry setting?**
 We tried. Publisher keeps a timer in the registry, but ignores it after the cut-off date. We also tried Office's own override settings for that date, and none of the formats we tried worked.
+
+**What can I use instead of Publisher?**
+One option is [PressForge](https://github.com/windowsxpchan/PressForge), also by PubHush's author. It opens `.pub` files from Publisher 97 to 2016, lets you edit them, and saves them as `.pub` again. It runs on 64-bit Windows, and you can [try it in your browser](https://windowsxpchan.github.io/PressForge/try/) first. Some effects can't be saved to `.pub` yet, so keep your originals.
 
 **Will Publisher stop working if I don't use PubHush?**
 PubHush makes no difference either way. That depends on your licence and on Microsoft.
