@@ -12,8 +12,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("PubHush")]
 [assembly: AssemblyProduct("PubHush")]
 [assembly: AssemblyDescription("Turns off the \"Publisher is retiring\" message in Microsoft Publisher")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace PubHush
 {
@@ -123,8 +123,8 @@ namespace PubHush
 
     public class MainForm : Form
     {
-        // Accent: blue, hue 214
-        static readonly Color Accent = Color.FromArgb(31, 103, 196), Ink = Color.FromArgb(24, 33, 48), Soft = Color.FromArgb(92, 104, 122);
+        // Accent: raspberry, hue 336
+        static readonly Color Accent = Color.FromArgb(184, 20, 86), Tint = Color.FromArgb(253, 236, 243), Ink = Color.FromArgb(58, 14, 34), Soft = Color.FromArgb(118, 84, 98);
         readonly TextBox path = new TextBox();
         readonly Label status = new Label(), detail = new Label();
         readonly Button patch = new Button(), restore = new Button();
@@ -144,9 +144,14 @@ namespace PubHush
             StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location); } catch (ArgumentException) { }
 
-            var header = new Panel { Bounds = new Rectangle(0, 0, 500, 78), BackColor = Accent };
-            header.Controls.Add(new Label { Text = "PubHush", Font = new Font("Segoe UI Semibold", 17f), ForeColor = Color.White, AutoSize = true, Location = new Point(18, 9) });
-            header.Controls.Add(new Label { Text = "Turns off Publisher's \u201Cretiring\u201D message", ForeColor = Color.FromArgb(222, 234, 252), AutoSize = true, Location = new Point(21, 46) });
+            var header = new Panel { Bounds = new Rectangle(0, 0, 500, 78), BackColor = Tint };
+            header.Controls.Add(new Label { Text = "PubHush", Font = new Font("Georgia", 18f, FontStyle.Bold), ForeColor = Ink, AutoSize = true, Location = new Point(78, 9) });
+            header.Controls.Add(new Label { Text = "Turns off Publisher's \u201Cretiring\u201D message", ForeColor = Soft, AutoSize = true, Location = new Point(82, 46) });
+
+            var logo = new PictureBox { Bounds = new Rectangle(18, 13, 52, 52), SizeMode = PictureBoxSizeMode.Zoom };
+            using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("PubHush.logo.png"))
+            using (var loaded = new Bitmap(s)) logo.Image = new Bitmap(loaded);
+            header.Controls.Add(logo);
 
             var pathLabel = new Label { Text = "&Publisher program file", AutoSize = true, ForeColor = Soft, Location = new Point(20, 94) };
             path.SetBounds(22, 114, 368, 23);
@@ -181,7 +186,7 @@ namespace PubHush
 
         void PaintPatch()
         {
-            patch.BackColor = patch.Enabled ? Accent : Color.FromArgb(232, 236, 242);
+            patch.BackColor = patch.Enabled ? Accent : Color.FromArgb(244, 236, 240);
             patch.ForeColor = patch.Enabled ? Color.White : Soft;
         }
 
